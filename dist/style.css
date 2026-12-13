@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --background: #030914;
+  --panel: #091827;
+  --blue: #8bc9e8;
+  --muted: #7895aa;
+  --line: #29455c;
+  --white: #e4edf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #142b43 0%, #071321 48%, #020711 100%);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(1px 1px at 30% 80%, #8ec9ed 99%, transparent),
+    radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
+    radial-gradient(1px 1px at 85% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 50% 50%, #8ec9ed 99%, transparent),
+    radial-gradient(1px 1px at 20% 60%, white 99%, transparent);
+  background-size: 300px 300px;
+  opacity: 0.65;
+}
+
+.topbar,
+footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 5%;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+.intro {
+  position: relative;
+  z-index: 1;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+h1 {
+  margin: 25px 0 15px;
+  font: 500 clamp(30px, 6vw, 65px) 'Orbitron', sans-serif;
+  letter-spacing: 5px;
+  text-shadow: 0 0 30px #4d9cc855;
+}
+
+.subtitle {
+  color: #92a9bb;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.welcome-text {
+  max-width: 620px;
+  margin: 40px auto 30px;
+  color: #b6c9d8;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.welcome-motto {
+  margin-bottom: 25px;
+  color: var(--blue);
+  font: 12px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+.main-button {
+  padding: 17px 35px;
+  margin-top: 15px;
+  border: 1px solid #6da9cb;
+  background: #102b40;
+  color: #d9f0ff;
+  font: 11px 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #1b4967;
+  box-shadow: 0 0 30px #4d9cc855;
+  transform: translateY(-3px);
+}
+
+.coordinates {
+  margin-top: 35px;
+  color: #779db5;
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+}
+
+.journey {
+  position: relative;
+  z-index: 1;
+  padding: 70px 10px 40px;
+  border-top: 1px solid #20394e;
+  border-bottom: 1px solid #20394e;
+}
+
+.section-heading {
+  text-align: center;
+  padding: 10px;
+}
+
+.section-heading h2 {
+  margin: 20px 0 10px;
+  font: 400 clamp(20px, 4vw, 34px) 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+}
+
+.section-heading p {
+  color: #91a9bb;
+  font-size: 13px;
+}
+
+.universe {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 650px;
+  margin: 25px auto;
+}
+
+#solar-system {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+#solar-system canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.instruction {
+  text-align: center;
+  color: #789db7;
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  padding: 20px 10px;
+}
+
+.message {
+  display: none;
+  position: relative;
+  z-index: 3;
+  width: min(90%, 700px);
+  margin: 60px auto;
+  padding: 45px;
+  background: linear-gradient(145deg, #0d2235, #06111e);
+  border: 1px solid #477b9b;
+  box-shadow: 0 0 50px #28618b33;
+}
+
+.message.active {
+  display: block;
+  animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #a9cde2;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+#planet-name {
+  margin: 30px 0 12px;
+  color: #b8def2;
+  font: 500 clamp(24px, 5vw, 38px) 'Orbitron', sans-serif;
+  letter-spacing: 5px;
+}
+
+.planet-theme {
+  color: #82a8c0;
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.message-divider,
+.record-line {
+  height: 1px;
+  width: 100%;
+  margin: 30px 0;
+  background: linear-gradient(90deg, transparent, #6199b8, transparent);
+}
+
+.message-label {
+  color: #75a9c7;
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+}
+
+#planet-message {
+  white-space: pre-line;
+  color: #d2e0e9;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.fact-box {
+  margin-top: 40px;
+  padding: 28px;
+  background: #102438;
+  border-left: 2px solid #6ca6c7;
+}
+
+.fact-box h3 {
+  color: #c0ddeb;
+  font: 13px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+#planet-fact {
+  white-space: pre-line;
+  color: #b9cbd8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.discovery {
+  padding: 15px 0;
+  border-top: 1px solid #29455c;
+}
+
+.discovery h4 {
+  color: #a9d5ec;
+  font: 11px 'Orbitron', sans-serif;
+  line-height: 1.8;
+}
+
+.discovery p {
+  color: #b9cbd8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.special-record,
+.final-record {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 100px auto;
+  padding: 55px 35px;
+  text-align: center;
+  background: #081827aa;
+  border: 1px solid #29465c;
+}
+
+.special-record h2,
+.final-record h2 {
+  margin: 25px 0;
+  font: 400 clamp(22px, 4vw, 35px) 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+}
+
+.record-date {
+  color: #a7d6ed;
+  font: 13px 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+}
+
+.special-record h3,
+.final-record h3 {
+  color: #c4deed;
+  font: 13px 'Orbitron', sans-serif;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+.special-record > p,
+.final-record > p {
+  color: #b9cbd8;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.record-quote {
+  margin-top: 40px;
+  color: #9bc8e0 !important;
+  font-style: italic;
+}
+
+.final-data {
+  margin: 35px 0;
+  padding: 20px;
+  border-top: 1px solid #29455c;
+  border-bottom: 1px solid #29455c;
+}
+
+.final-data p {
+  color: #b9cbd8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.author {
+  margin-top: 35px;
+  color: #9ccbe4 !important;
+}
+
+.ending {
+  margin-top: 50px;
+  color: #789db7;
+  font: 11px 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+}
+
+.love {
+  margin-top: 30px;
+  color: #c0dff0;
+  font: 12px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+.heart {
+  margin-top: 20px;
+  color: #d28b9c;
+  font-size: 25px;
+}
+
+footer {
+  border-top: 1px solid #20394e;
+  border-bottom: none;
+  margin-top: 50px;
+}
+
+@media (max-width: 650px) {
+  .intro {
+    min-height: 550px;
+  }
+
+  .universe {
+    height: 460px;
+  }
+
+  .message {
+    padding: 30px 22px;
+  }
+
+  .special-record,
+  .final-record {
+    margin: 55px 15px;
+    padding: 35px 20px;
+  }
+
+  .topbar,
+  footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    letter-spacing: 2px;
+  }
+}
